@@ -1,7 +1,7 @@
 {
     "name": "acme/fj",
-    "description": "Skeleton of a small PHP site",
-    "type": "project",
+    "description": "Skeleton of a small PHP library",
+    "type": "library",
     "license": "MIT",
     "require": {
         "php": ">=8.1"
@@ -11,17 +11,18 @@
     },
     "autoload": {
         "psr-4": {
-            "App\\": "src/"
+            "Acme\\Fj\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Acme\\Fj\\Tests\\": "tests/",
+            "Acme\\Fj\\Examples\\": "examples/src/",
+            "Acme\\Fj\\Examples\\Tests\\": "examples/tests/"
         }
     },
     "scripts": {
-        "test": "phpunit",
-        "serve": "php -S localhost:8000 -t public"
+        "test": "phpunit"
     },
     "config": {
         "sort-packages": true

@@ -5,13 +5,17 @@
          colors="true"
          cacheDirectory=".phpunit.cache">
     <testsuites>
-        <testsuite name="Unit">
+        <testsuite name="Library">
             <directory>tests</directory>
+        </testsuite>
+        <testsuite name="Examples">
+            <directory>examples/tests</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
             <directory>src</directory>
+            <directory>examples/src</directory>
         </include>
     </source>
 </phpunit>

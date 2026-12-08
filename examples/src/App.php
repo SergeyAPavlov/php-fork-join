@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App;
+namespace Acme\Fj\Examples;
 
 /**
- * Минимальный роутер: карта "метод + путь" => callable.
+ * Демонстрационный роутер. Частью библиотеки не является.
  */
 final class App
 {

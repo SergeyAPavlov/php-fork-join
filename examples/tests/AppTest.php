@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests;
+namespace Acme\Fj\Examples\Tests;
 
-use App\App;
+use Acme\Fj\Examples\App;
 use PHPUnit\Framework\TestCase;
 
 final class AppTest extends TestCase
