@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Acme\Fj\Tests;
 
+use Acme\Fj\Exceptions\JoinException;
 use Acme\Fj\ForkJoin;
 use Acme\Fj\Repository\InMemoryResultRepository;
 use Acme\Fj\Result\ForkKey;
 use Acme\Fj\Result\Result;
+use Acme\Fj\Result\Results;
 use Acme\Fj\Result\State;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -156,6 +158,66 @@ final class ForkJoinTest extends TestCase
 
         self::assertNotNull($duration);
         self::assertGreaterThan(0.0, $duration);
+    }
+
+    public function testAllRunsTasksInOrderAndCollectsValues(): void
+    {
+        $results = $this->forkJoin->all([
+            'a' => fn (): int => 20,
+            'b' => fn (): int => 22,
+        ]);
+
+        self::assertInstanceOf(Results::class, $results);
+        self::assertCount(2, $results);
+        self::assertSame(['a', 'b'], array_keys($results->values()));
+        self::assertSame(['a' => 20, 'b' => 22], $results->values());
+        self::assertFalse($results->hasFailures());
+        self::assertSame(['a' => 20, 'b' => 22], $results->unwrap());
+        self::assertSame(20, $results->get('a')->unwrap());
+        self::assertSame(22, $results->get(ForkKey::of('b'))->unwrap());
+    }
+
+    public function testAllContinuesAfterFailure(): void
+    {
+        $results = $this->forkJoin->all([
+            'ok-1' => fn (): string => 'one',
+            'bad' => fn () => throw new RuntimeException('segment failed'),
+            'ok-2' => fn (): string => 'two',
+        ]);
+
+        self::assertCount(3, $results);
+        self::assertTrue($results->hasFailures());
+        self::assertSame(['ok-1' => 'one', 'ok-2' => 'two'], $results->values());
+        self::assertSame('segment failed', $results->failures()['bad']->getMessage());
+        self::assertSame(State::Failed, $results->get('bad')->state);
+        self::assertCount(3, $this->repository);
+    }
+
+    public function testAllUnwrapAggregatesFailures(): void
+    {
+        $results = $this->forkJoin->all([
+            'bad-1' => fn () => throw new RuntimeException('boom'),
+            'ok' => fn (): string => 'fine',
+            'bad-2' => fn () => throw new RuntimeException('bang'),
+        ]);
+
+        try {
+            $results->unwrap();
+            self::fail('Expected JoinException.');
+        } catch (JoinException $exception) {
+            self::assertSame(['bad-1', 'bad-2'], array_keys($exception->failures));
+            self::assertStringContainsString('2 task(s)', $exception->getMessage());
+        }
+    }
+
+    public function testAllWithEmptyTasksReturnsEmptyResults(): void
+    {
+        $results = $this->forkJoin->all([]);
+
+        self::assertCount(0, $results);
+        self::assertSame([], $results->values());
+        self::assertFalse($results->hasFailures());
+        self::assertSame([], $results->unwrap());
     }
 
     public function testRepositoryReturnsSameInstance(): void

@@ -7,6 +7,7 @@ namespace Acme\Fj;
 use Acme\Fj\Repository\ResultRepository;
 use Acme\Fj\Result\ForkKey;
 use Acme\Fj\Result\Result;
+use Acme\Fj\Result\Results;
 use Throwable;
 
 /**
@@ -57,6 +58,24 @@ final class ForkJoin
     public function invoke(callable $work, ?string $key = null): mixed
     {
         return $this->fork($work, $key)->join();
+    }
+
+    /**
+     * Выполняет набор задач по порядку и собирает результаты шага.
+     *
+     * Ошибка отдельной задачи не прерывает проход: она попадает в Results::failures().
+     *
+     * @param array<array-key, callable> $tasks id задачи => работа
+     */
+    public function all(array $tasks): Results
+    {
+        $results = [];
+
+        foreach ($tasks as $key => $work) {
+            $results[] = $this->fork($work, (string) $key)->result();
+        }
+
+        return new Results(...$results);
     }
 
     public function repository(): ResultRepository
