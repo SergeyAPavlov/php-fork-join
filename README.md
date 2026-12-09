@@ -1,5 +1,7 @@
 # php-fork-join
 
+**English** | [Русский](README.RU.MD)
+
 Synchronous fork-join for PHP: every task is a separate fork with its own result
 stored in a pluggable repository. A failed task never breaks the whole run.
 
