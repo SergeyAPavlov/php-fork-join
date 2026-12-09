@@ -16,7 +16,7 @@ final class HomeController
 
     private function render(string $template, array $data = []): string
     {
-        $file = __DIR__ . '/../templates/' . $template . '.php';
+        $file = __DIR__ . '/../../templates/' . $template . '.php';
 
         extract($data, EXTR_SKIP);
         ob_start();

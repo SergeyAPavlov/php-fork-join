@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Acme\Fj\Examples\App;
+use Acme\Fj\Examples\Controller\ForkJoinController;
 use Acme\Fj\Examples\Controller\HomeController;
 
 require __DIR__ . '/../../vendor/autoload.php';
@@ -11,6 +12,9 @@ $app = new App();
 
 $home = new HomeController();
 $app->get('/', [$home, 'index']);
+
+$forkJoin = new ForkJoinController();
+$app->get('/fork-join', [$forkJoin, 'index']);
 
 [$status, $body] = $app->handle(
     $_SERVER['REQUEST_METHOD'] ?? 'GET',
