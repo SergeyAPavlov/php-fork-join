@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests;
+namespace SergeyAPavlov\PhpForkJoin\Tests;
 
-use Acme\Fj\Exceptions\JoinException;
-use Acme\Fj\ForkJoin;
-use Acme\Fj\Repository\InMemoryResultRepository;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
-use Acme\Fj\Result\Results;
-use Acme\Fj\Result\State;
+use SergeyAPavlov\PhpForkJoin\Exceptions\JoinException;
+use SergeyAPavlov\PhpForkJoin\ForkJoin;
+use SergeyAPavlov\PhpForkJoin\Repository\InMemoryResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\Results;
+use SergeyAPavlov\PhpForkJoin\Result\State;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
@@ -140,7 +140,7 @@ final class ForkJoinTest extends TestCase
         try {
             $this->forkJoin->invoke(fn () => throw new RuntimeException('nope'), 'invoke-bad');
             self::fail('Expected TaskFailed.');
-        } catch (\Acme\Fj\Exceptions\TaskFailed $error) {
+        } catch (\SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed $error) {
             self::assertSame('invoke-bad', $error->key->path());
             self::assertSame('nope', $error->getPrevious()?->getMessage());
         }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Examples;
+namespace SergeyAPavlov\PhpForkJoin\Examples;
 
 /**
- * Демонстрационный роутер. Частью библиотеки не является.
+ * Demo router. Not part of the library.
  */
 final class App
 {
@@ -23,7 +23,7 @@ final class App
     }
 
     /**
-     * @return array{0: int, 1: string} HTTP-статус и тело ответа
+     * @return array{0: int, 1: string} HTTP status and response body
      */
     public function handle(string $method, string $path, array $query = []): array
     {

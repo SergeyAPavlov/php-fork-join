@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Result;
+namespace SergeyAPavlov\PhpForkJoin\Result;
 
 /**
- * Состояние форка: ровно три значения, переход только pending → succeeded/failed.
+ * Fork state: exactly three values; transitions go only pending → succeeded/failed.
  */
 enum State: string
 {

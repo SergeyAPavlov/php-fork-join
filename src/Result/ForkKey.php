@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Result;
+namespace SergeyAPavlov\PhpForkJoin\Result;
 
 use InvalidArgumentException;
 
 /**
- * Идентификатор форка: локальное имя внутри родителя плюс ссылка на родителя.
+ * Fork identifier: a local name inside the parent plus a reference to the parent.
  *
- * Путь собирается из цепочки родителей: root()->child('fetch-user')->child('avatar')
- * даёт "root/fetch-user/avatar". Ключ иммутабелен: любой child() создаёт новый экземпляр,
- * исходный остаётся неизменным.
+ * The path is built from the parent chain: root()->child('fetch-user')->child('avatar')
+ * yields "root/fetch-user/avatar". Keys are immutable: every child() creates a new instance,
+ * the original stays unchanged.
  */
 final class ForkKey
 {
@@ -41,7 +41,7 @@ final class ForkKey
     }
 
     /**
-     * Корневой ключ. Без аргумента получает id "root".
+     * Root key. Without an argument it gets the id "root".
      */
     public static function root(?string $id = null): self
     {
@@ -49,7 +49,7 @@ final class ForkKey
     }
 
     /**
-     * Самостоятельный ключ без родителя — для форков, запущенных вне дерева.
+     * Standalone key without a parent — for forks started outside a tree.
      */
     public static function of(string $id): self
     {
@@ -57,7 +57,7 @@ final class ForkKey
     }
 
     /**
-     * Дочерний ключ: текущий ключ становится родителем.
+     * Child key: the current key becomes the parent.
      */
     public function child(string $id): self
     {
@@ -65,7 +65,7 @@ final class ForkKey
     }
 
     /**
-     * Полный путь от корня до текущего ключа: "root/fetch-user/avatar".
+     * Full path from the root to the current key: "root/fetch-user/avatar".
      */
     public function path(): string
     {
@@ -79,7 +79,7 @@ final class ForkKey
     }
 
     /**
-     * Структурное сравнение: совпадают id и вся цепочка родителей.
+     * Structural comparison: ids and the whole parent chain must match.
      */
     public function equals(self $other): bool
     {

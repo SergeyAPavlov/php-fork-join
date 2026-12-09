@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Exceptions;
+namespace SergeyAPavlov\PhpForkJoin\Exceptions;
 
 use Throwable;
 
 /**
- * Маркер всех исключений библиотеки.
+ * Marker interface for all library exceptions.
  */
 interface ForkJoinException extends Throwable
 {

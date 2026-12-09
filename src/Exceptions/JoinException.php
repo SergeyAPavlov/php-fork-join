@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Exceptions;
+namespace SergeyAPavlov\PhpForkJoin\Exceptions;
 
 use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
 
 /**
- * Агрегат ошибок шага: Results::unwrap() бросает его, если упала хотя бы одна задача.
+ * Aggregated step failures: Results::unwrap() throws it when at least one task failed.
  *
- * Ключи $failures — пути форков, значения — исходные исключения задач.
+ * Keys of $failures are fork paths, values are the original task exceptions.
  */
 final class JoinException extends RuntimeException implements ForkJoinException
 {
@@ -19,7 +19,7 @@ final class JoinException extends RuntimeException implements ForkJoinException
     public readonly array $failures;
 
     /**
-     * @param array<string, Throwable> $failures путь форка => исходная ошибка
+     * @param array<string, Throwable> $failures fork path => original error
      */
     public function __construct(array $failures)
     {

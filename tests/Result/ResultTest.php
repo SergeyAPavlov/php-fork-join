@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Result;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Result;
 
-use Acme\Fj\Exceptions\ForkJoinException;
-use Acme\Fj\Exceptions\ResultNotReady;
-use Acme\Fj\Exceptions\TaskFailed;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
-use Acme\Fj\Result\State;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ForkJoinException;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ResultNotReady;
+use SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\State;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;

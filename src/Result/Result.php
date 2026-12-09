@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Result;
+namespace SergeyAPavlov\PhpForkJoin\Result;
 
-use Acme\Fj\Exceptions\ResultNotReady;
-use Acme\Fj\Exceptions\TaskFailed;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ResultNotReady;
+use SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed;
 use DateTimeImmutable;
 use LogicException;
 use Throwable;
 
 /**
- * Иммутабельный снимок результата форка.
+ * Immutable snapshot of a fork result.
  *
- * Создаётся только фабриками: pending() — форк ещё не выполнялся,
- * succeeded() / failed() — финальные состояния с временем фиксации.
+ * Created only by factories: pending() — the fork has not run yet,
+ * succeeded() / failed() — final states with the settlement time.
  */
 final class Result
 {
@@ -47,7 +47,7 @@ final class Result
     }
 
     /**
-     * Форк создан, но работа ещё не выполнялась.
+     * The fork was created, but the work has not run yet.
      */
     public static function pending(ForkKey $key): self
     {
@@ -55,7 +55,7 @@ final class Result
     }
 
     /**
-     * Работа выполнена успешно; $value — её результат.
+     * The work succeeded; $value is its result.
      */
     public static function succeeded(ForkKey $key, mixed $value, ?float $duration = null): self
     {
@@ -63,7 +63,7 @@ final class Result
     }
 
     /**
-     * Работа упала; $error — исходное исключение задачи.
+     * The work failed; $error is the original task exception.
      */
     public static function failed(ForkKey $key, Throwable $error, ?float $duration = null): self
     {
@@ -81,10 +81,10 @@ final class Result
     }
 
     /**
-     * Возвращает значение успешного результата.
+     * Returns the value of a successful result.
      *
-     * @throws ResultNotReady если результат ещё pending
-     * @throws TaskFailed     если задача завершилась ошибкой
+     * @throws ResultNotReady when the result is still pending
+     * @throws TaskFailed     when the task failed
      */
     public function unwrap(): mixed
     {

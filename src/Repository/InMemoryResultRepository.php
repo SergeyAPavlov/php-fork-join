@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Repository;
+namespace SergeyAPavlov\PhpForkJoin\Repository;
 
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
 use Countable;
 
 /**
- * Репозиторий в памяти: массив "путь ключа => результат".
+ * In-memory repository: a "key path => result" array.
  *
- * Путь уникален (ForkKey не допускает "/" и пробелы в id), поэтому он же
- * служит ключом хранения: root("x")->child("y") и отдельно созданный такой же
- * ключ попадают в один слот.
+ * The path is unique (ForkKey rejects "/" and whitespace in ids), so it is also
+ * used as the storage key: root("x")->child("y") and an independently created
+ * identical key resolve to the same slot.
  */
 final class InMemoryResultRepository implements ResultRepository, Countable
 {

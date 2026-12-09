@@ -1,8 +1,26 @@
 {
-    "name": "acme/fj",
-    "description": "Skeleton of a small PHP library",
+    "name": "sergeyapavlov/php-fork-join",
+    "description": "Synchronous fork-join for PHP: every task is a separate fork with its own result in a pluggable repository.",
     "type": "library",
+    "keywords": [
+        "fork-join",
+        "concurrency",
+        "task",
+        "synchronous",
+        "result"
+    ],
+    "homepage": "https://github.com/SergeyAPavlov/php-fork-join",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "SergeyAPavlov",
+            "homepage": "https://github.com/SergeyAPavlov"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/SergeyAPavlov/php-fork-join/issues",
+        "source": "https://github.com/SergeyAPavlov/php-fork-join"
+    },
     "require": {
         "php": ">=8.1"
     },
@@ -11,14 +29,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Acme\\Fj\\": "src/"
+            "SergeyAPavlov\\PhpForkJoin\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Acme\\Fj\\Tests\\": "tests/",
-            "Acme\\Fj\\Examples\\": "examples/src/",
-            "Acme\\Fj\\Examples\\Tests\\": "examples/tests/"
+            "SergeyAPavlov\\PhpForkJoin\\Tests\\": "tests/",
+            "SergeyAPavlov\\PhpForkJoin\\Examples\\": "examples/src/",
+            "SergeyAPavlov\\PhpForkJoin\\Examples\\Tests\\": "examples/tests/"
         }
     },
     "scripts": {

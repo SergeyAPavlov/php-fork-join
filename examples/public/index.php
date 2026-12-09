@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Acme\Fj\Examples\App;
-use Acme\Fj\Examples\Controller\ForkJoinController;
-use Acme\Fj\Examples\Controller\HomeController;
+use SergeyAPavlov\PhpForkJoin\Examples\App;
+use SergeyAPavlov\PhpForkJoin\Examples\Controller\ForkJoinController;
+use SergeyAPavlov\PhpForkJoin\Examples\Controller\HomeController;
 
 require __DIR__ . '/../../vendor/autoload.php';
 

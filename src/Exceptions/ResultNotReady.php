@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Exceptions;
+namespace SergeyAPavlov\PhpForkJoin\Exceptions;
 
-use Acme\Fj\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
 use LogicException;
 
 /**
- * Результат ещё не зафиксирован: форк в состоянии pending.
+ * The result is not settled yet: the fork is in the pending state.
  */
 final class ResultNotReady extends LogicException implements ForkJoinException
 {

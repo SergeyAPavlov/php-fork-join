@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Exceptions;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Exceptions;
 
-use Acme\Fj\Exceptions\ForkJoinException;
-use Acme\Fj\Exceptions\JoinException;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ForkJoinException;
+use SergeyAPavlov\PhpForkJoin\Exceptions\JoinException;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;

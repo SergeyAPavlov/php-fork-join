@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Examples\Controller;
+namespace SergeyAPavlov\PhpForkJoin\Examples\Controller;
 
-use Acme\Fj\ForkJoin;
-use Acme\Fj\Repository\InMemoryResultRepository;
-use Acme\Fj\Result\Results;
+use SergeyAPavlov\PhpForkJoin\ForkJoin;
+use SergeyAPavlov\PhpForkJoin\Repository\InMemoryResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\Results;
 use RuntimeException;
 
 /**
- * Демонстрация ForkJoin::all(): сегменты обрабатываются по порядку,
- * упавший сегмент не прерывает шаг и попадает в failures().
+ * Demonstrates ForkJoin::all(): segments are processed in order,
+ * a failed segment does not stop the run and lands in failures().
  */
 final class ForkJoinController
 {
@@ -29,8 +29,8 @@ final class ForkJoinController
         $results = $forkJoin->all($this->tasks($segments));
 
         return $this->render('fork-join', [
-            'title' => 'Fork-Join: обработка сегментов',
-            'message' => 'Каждый сегмент — отдельный форк; упавший сегмент не прерывает шаг.',
+            'title' => 'Fork-Join: segment processing',
+            'message' => 'Each segment is a separate fork; a failed segment does not stop the run.',
             'rows' => $this->rows($results),
             'total' => array_sum($results->values()),
             'failures' => $results->failures(),
@@ -51,7 +51,7 @@ final class ForkJoinController
         foreach ($segments as $key => $values) {
             $tasks[$key] = static function () use ($values): int {
                 if ($values === null) {
-                    throw new RuntimeException('Сегмент пуст');
+                    throw new RuntimeException('Segment is empty');
                 }
 
                 return array_sum($values);
@@ -77,7 +77,7 @@ final class ForkJoinController
                     : ($result->error?->getMessage() ?? '—'),
                 'duration' => $result->duration === null
                     ? '—'
-                    : number_format($result->duration * 1000, 3, '.', ' ') . ' мс',
+                    : number_format($result->duration * 1000, 3, '.', ' ') . ' ms',
             ];
         }
 

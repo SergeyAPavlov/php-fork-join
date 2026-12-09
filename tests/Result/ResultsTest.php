@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Result;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Result;
 
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
-use Acme\Fj\Result\Results;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\Results;
 use LogicException;
 use OutOfBoundsException;
 use PHPUnit\Framework\TestCase;
@@ -117,7 +117,7 @@ final class ResultsTest extends TestCase
         try {
             $results->unwrap();
             self::fail('Expected JoinException.');
-        } catch (\Acme\Fj\Exceptions\JoinException $exception) {
+        } catch (\SergeyAPavlov\PhpForkJoin\Exceptions\JoinException $exception) {
             self::assertSame(['a' => $first, 'c' => $second], $exception->failures);
             self::assertSame($first, $exception->getPrevious());
             self::assertStringContainsString('2 task(s)', $exception->getMessage());

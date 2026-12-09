@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Result;
+namespace SergeyAPavlov\PhpForkJoin\Result;
 
-use Acme\Fj\Exceptions\JoinException;
+use SergeyAPavlov\PhpForkJoin\Exceptions\JoinException;
 use ArrayIterator;
 use Countable;
 use IteratorAggregate;
@@ -13,11 +13,11 @@ use Throwable;
 use Traversable;
 
 /**
- * Коллекция результатов одного шага (то, что возвращает ForkJoin::all()).
+ * Collection of results of a single step (what ForkJoin::all() returns).
  *
- * Ключ внутри — путь форка (ForkKey::path()); для форков без родителя он совпадает
- * с id задачи, поэтому Results::values() из примера отдаёт "seg-0" => value.
- * Итерируется как путь => Result в порядке добавления.
+ * The key inside is a fork path (ForkKey::path()); for forks without a parent it equals
+ * the task id, so Results::values() from the example yields "seg-0" => value.
+ * Iterates as path => Result in insertion order.
  *
  * @implements IteratorAggregate<string, Result>
  */
@@ -34,9 +34,9 @@ final class Results implements Countable, IteratorAggregate
     }
 
     /**
-     * @param ForkKey|string $key ключ форка или строка пути ("root/user")
+     * @param ForkKey|string $key fork key or path string ("root/user")
      *
-     * @throws OutOfBoundsException если результата с таким ключом нет
+     * @throws OutOfBoundsException when there is no result for such a key
      */
     public function get(ForkKey|string $key): Result
     {
@@ -53,7 +53,7 @@ final class Results implements Countable, IteratorAggregate
     }
 
     /**
-     * Только успешные результаты: путь => значение.
+     * Successful results only: path => value.
      *
      * @return array<string, mixed>
      */
@@ -71,7 +71,7 @@ final class Results implements Countable, IteratorAggregate
     }
 
     /**
-     * Только упавшие результаты: путь => исходная ошибка.
+     * Failed results only: path => original error.
      *
      * @return array<string, Throwable>
      */
@@ -94,11 +94,11 @@ final class Results implements Countable, IteratorAggregate
     }
 
     /**
-     * Значения всех успешных задач либо JoinException со всеми ошибками.
+     * Values of all successful tasks, or JoinException with all errors.
      *
      * @return array<string, mixed>
      *
-     * @throws JoinException если хотя бы одна задача завершилась ошибкой
+     * @throws JoinException when at least one task failed
      */
     public function unwrap(): array
     {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests;
+namespace SergeyAPavlov\PhpForkJoin\Tests;
 
-use Acme\Fj\Exceptions\ResultNotReady;
-use Acme\Fj\Exceptions\TaskFailed;
-use Acme\Fj\Fork;
-use Acme\Fj\ForkJoin;
-use Acme\Fj\Repository\InMemoryResultRepository;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ResultNotReady;
+use SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed;
+use SergeyAPavlov\PhpForkJoin\Fork;
+use SergeyAPavlov\PhpForkJoin\ForkJoin;
+use SergeyAPavlov\PhpForkJoin\Repository\InMemoryResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 

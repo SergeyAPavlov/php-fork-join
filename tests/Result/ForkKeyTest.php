@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Result;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Result;
 
-use Acme\Fj\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

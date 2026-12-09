@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Examples\Controller;
+namespace SergeyAPavlov\PhpForkJoin\Examples\Controller;
 
 final class HomeController
 {
     public function index(): string
     {
         return $this->render('home', [
-            'title' => 'Добро пожаловать',
-            'message' => 'Каркас сайта на PHP работает.',
+            'title' => 'Welcome',
+            'message' => 'The PHP application is up and running.',
         ]);
     }
 

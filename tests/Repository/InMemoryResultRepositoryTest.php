@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Repository;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Repository;
 
-use Acme\Fj\Repository\InMemoryResultRepository;
-use Acme\Fj\Repository\ResultRepository;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Repository\InMemoryResultRepository;
+use SergeyAPavlov\PhpForkJoin\Repository\ResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
 use Countable;
 use PHPUnit\Framework\TestCase;
 

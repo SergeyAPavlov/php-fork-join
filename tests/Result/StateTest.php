@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Tests\Result;
+namespace SergeyAPavlov\PhpForkJoin\Tests\Result;
 
-use Acme\Fj\Result\State;
+use SergeyAPavlov\PhpForkJoin\Result\State;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -1,6 +1,7 @@
-# fj
+# php-fork-join
 
-Skeleton of a small PHP library.
+Synchronous fork-join for PHP: every task is a separate fork with its own result
+stored in a pluggable repository. A failed task never breaks the whole run.
 
 ## Requirements
 
@@ -9,7 +10,7 @@ Skeleton of a small PHP library.
 ## Installation
 
 ```bash
-composer require acme/fj
+composer require sergeyapavlov/php-fork-join
 ```
 
 ## Usage
@@ -19,8 +20,8 @@ composer require acme/fj
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Acme\Fj\ForkJoin;
-use Acme\Fj\Repository\InMemoryResultRepository;
+use SergeyAPavlov\PhpForkJoin\ForkJoin;
+use SergeyAPavlov\PhpForkJoin\Repository\InMemoryResultRepository;
 
 $fj = new ForkJoin(new InMemoryResultRepository());
 
@@ -34,32 +35,32 @@ $results = $fj->all([
 ]);
 
 $results->values();      // ['seg-0' => 6, 'seg-1' => 9]
-$results->failures();    // [] — проход не прерывается
+$results->failures();    // [] — a failed task does not stop the run
 $results->hasFailures(); // false
 ```
 
 ### API
 
 - `ForkJoin::fork(callable $work, ?string $key = null, ?ForkKey $parent = null): Fork` —
-  кладёт `pending` в репозиторий, **сразу** выполняет работу, сохраняет `succeeded` / `failed`
-  и возвращает ручку. Ошибка из `fork()` не вылетает.
+  stores `pending`, runs the work **immediately**, saves `succeeded` / `failed`
+  and returns a handle. Errors from the work never escape `fork()`.
 - `ForkJoin::invoke(callable $work, ?string $key = null): mixed` — `fork()` + `join()`,
-  бросает `TaskFailed`.
-- `ForkJoin::all(array $tasks): Results` — выполняет задачи по порядку; упавшая задача
-  не прерывает проход, её ошибка попадает в `failures()`.
-- `ForkJoin::repository(): ResultRepository` — точка наблюдаемости: `find()`, `has()`,
+  throws `TaskFailed`.
+- `ForkJoin::all(array $tasks): Results` — runs tasks in order; a failed task
+  does not stop the run, its error lands in `failures()`.
+- `ForkJoin::repository(): ResultRepository` — observability point: `find()`, `has()`,
   `all()`, `childrenOf()`, `count()`.
-- `Fork::key()`, `Fork::result()`, `Fork::join()` — ключ, снимок `Result` и значение
-  (`TaskFailed` для упавшего форка, `ResultNotReady` если результата нет).
+- `Fork::key()`, `Fork::result()`, `Fork::join()` — the key, a `Result` snapshot and the
+  value (`TaskFailed` for a failed fork, `ResultNotReady` when there is no result).
 - `Results` — `Countable` + `IteratorAggregate`: `get()`, `has()`, `values()`,
-  `failures()`, `hasFailures()`, `unwrap()` (значения либо `JoinException` со всеми ошибками).
-- `ForkKey::root()`, `ForkKey::of()`, `ForkKey::child()`, `path()` — например
-  `root/fetch-user/avatar`; ключ иммутабелен, `equals()` сравнивает структуру.
-- Исключения `TaskFailed`, `ResultNotReady`, `JoinException` реализуют маркер
-  `Acme\Fj\Exceptions\ForkJoinException`.
+  `failures()`, `hasFailures()`, `unwrap()` (values or `JoinException` with all errors).
+- `ForkKey::root()`, `ForkKey::of()`, `ForkKey::child()`, `path()` — e.g.
+  `root/fetch-user/avatar`; keys are immutable, `equals()` compares the structure.
+- Exceptions `TaskFailed`, `ResultNotReady`, `JoinException` implement the
+  `SergeyAPavlov\PhpForkJoin\Exceptions\ForkJoinException` marker.
 
-Библиотека синхронная: асинхронности, таймаутов и вложенных форков нет — «форк»
-означает отдельную единицу работы с собственным результатом в репозитории.
+The library is synchronous: no async, timeouts, or nested forks — a "fork" means a
+separate unit of work with its own result in the repository.
 
 ## Development
 

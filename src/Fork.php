@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj;
+namespace SergeyAPavlov\PhpForkJoin;
 
-use Acme\Fj\Exceptions\ResultNotReady;
-use Acme\Fj\Repository\ResultRepository;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Exceptions\ResultNotReady;
+use SergeyAPavlov\PhpForkJoin\Repository\ResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
 
 /**
- * Ручка на уже выполненный форк.
+ * Handle to an already executed fork.
  *
- * Не хранит результат сам: читает его из репозитория, поэтому всегда видит
- * актуальное состояние (в том числе перезаписанное другим форком с тем же ключом).
+ * It does not keep the result itself: it reads it from the repository, so it always
+ * sees the current state (including a result overwritten by another fork with the same key).
  */
 final class Fork
 {
@@ -29,7 +29,7 @@ final class Fork
     }
 
     /**
-     * @throws ResultNotReady если результата по ключу нет в репозитории
+     * @throws ResultNotReady when the repository has no result for the key
      */
     public function result(): Result
     {
@@ -37,10 +37,10 @@ final class Fork
     }
 
     /**
-     * Значение успешного форка.
+     * Value of a successful fork.
      *
-     * @throws ResultNotReady если результата ещё нет
-     * @throws \Acme\Fj\Exceptions\TaskFailed если работа завершилась ошибкой
+     * @throws ResultNotReady when the result does not exist yet
+     * @throws \SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed when the work failed
      */
     public function join(): mixed
     {

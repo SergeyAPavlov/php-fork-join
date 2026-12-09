@@ -2,42 +2,42 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Repository;
+namespace SergeyAPavlov\PhpForkJoin\Repository;
 
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
 
 /**
- * Хранилище результатов форков: единственная точка чтения/записи состояния.
+ * Fork result storage: the single point for reading and writing state.
  */
 interface ResultRepository
 {
     /**
-     * Сохраняет результат; повторное сохранение того же ключа перезаписывает предыдущий.
+     * Saves the result; saving the same key again overwrites the previous one.
      */
     public function save(Result $result): void;
 
     /**
-     * Находит результат по ключу или возвращает null.
+     * Finds a result by key or returns null.
      */
     public function find(ForkKey $key): ?Result;
 
     public function has(ForkKey $key): bool;
 
     /**
-     * Удаляет результат и возвращает его, либо null, если ключа не было.
+     * Removes the result and returns it, or null when the key did not exist.
      */
     public function forget(ForkKey $key): ?Result;
 
     /**
-     * Все сохранённые результаты в порядке сохранения.
+     * All stored results in insertion order.
      *
      * @return list<Result>
      */
     public function all(): array;
 
     /**
-     * Прямые потомки указанного ключа (без внуков).
+     * Direct children of the given key (no grandchildren).
      *
      * @return list<Result>
      */

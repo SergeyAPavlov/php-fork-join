@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj;
+namespace SergeyAPavlov\PhpForkJoin;
 
-use Acme\Fj\Repository\ResultRepository;
-use Acme\Fj\Result\ForkKey;
-use Acme\Fj\Result\Result;
-use Acme\Fj\Result\Results;
+use SergeyAPavlov\PhpForkJoin\Repository\ResultRepository;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\Result;
+use SergeyAPavlov\PhpForkJoin\Result\Results;
 use Throwable;
 
 /**
- * Фасад fork-join: запускает работу и фиксирует результат в репозитории.
+ * Fork-join facade: runs the work and stores the result in the repository.
  *
- * Асинхронности нет: fork() сразу выполняет $work и возвращает готовую ручку.
- * Ошибка работы не вылетает из fork() — она сохраняется как failed-результат
- * и всплывает при join() в виде TaskFailed.
+ * There is no asynchrony: fork() executes $work immediately and returns a ready handle.
+ * A work error never escapes fork(): it is stored as a failed result and surfaces
+ * at join() as TaskFailed.
  */
 final class ForkJoin
 {
@@ -26,11 +26,11 @@ final class ForkJoin
     }
 
     /**
-     * Выполняет работу и возвращает ручку на её результат.
+     * Runs the work and returns a handle to its result.
      *
-     * Ключ форка: $parent->child($key), ForkKey::of($key) без родителя,
-     * либо сгенерированный "fork-N", если $key не задан.
-     * Одинаковый ключ перезаписывает предыдущий результат (upsert).
+     * Fork key: $parent->child($key), ForkKey::of($key) without a parent,
+     * or a generated "fork-N" when $key is omitted.
+     * The same key overwrites the previous result (upsert).
      */
     public function fork(callable $work, ?string $key = null, ?ForkKey $parent = null): Fork
     {
@@ -51,9 +51,9 @@ final class ForkJoin
     }
 
     /**
-     * fork + join: возвращает значение работы либо бросает TaskFailed.
+     * fork + join: returns the work result or throws TaskFailed.
      *
-     * @throws \Acme\Fj\Exceptions\TaskFailed
+     * @throws \SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed
      */
     public function invoke(callable $work, ?string $key = null): mixed
     {
@@ -61,11 +61,11 @@ final class ForkJoin
     }
 
     /**
-     * Выполняет набор задач по порядку и собирает результаты шага.
+     * Runs a set of tasks in order and collects the results of the step.
      *
-     * Ошибка отдельной задачи не прерывает проход: она попадает в Results::failures().
+     * A single task failure does not stop the run: it lands in Results::failures().
      *
-     * @param array<array-key, callable> $tasks id задачи => работа
+     * @param array<array-key, callable> $tasks task id => work
      */
     public function all(array $tasks): Results
     {
@@ -98,7 +98,7 @@ final class ForkJoin
     }
 
     /**
-     * Длительность работы в секундах.
+     * Work duration in seconds.
      */
     private function elapsed(int $startedAt): float
     {

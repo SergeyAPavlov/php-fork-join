@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Acme\Fj\Exceptions;
+namespace SergeyAPavlov\PhpForkJoin\Exceptions;
 
-use Acme\Fj\Result\ForkKey;
+use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
 use RuntimeException;
 use Throwable;
 
 /**
- * Форк завершился ошибкой: оборачивает исходное исключение задачи.
+ * The fork failed: wraps the original exception thrown by the task.
  */
 final class TaskFailed extends RuntimeException implements ForkJoinException
 {

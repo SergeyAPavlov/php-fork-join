@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,10 @@
     <table border="1" cellpadding="6" cellspacing="0">
         <thead>
         <tr>
-            <th>Ключ</th>
-            <th>Состояние</th>
-            <th>Значение / ошибка</th>
-            <th>Длительность</th>
+            <th>Key</th>
+            <th>State</th>
+            <th>Value / error</th>
+            <th>Duration</th>
         </tr>
         </thead>
         <tbody>
@@ -30,12 +30,12 @@
         </tbody>
     </table>
 
-    <p>Сумма успешных сегментов: <strong><?= (int) ($total ?? 0) ?></strong></p>
-    <p>Результатов в репозитории: <strong><?= (int) ($repositoryCount ?? 0) ?></strong></p>
+    <p>Total of successful segments: <strong><?= (int) ($total ?? 0) ?></strong></p>
+    <p>Results in repository: <strong><?= (int) ($repositoryCount ?? 0) ?></strong></p>
 
     <?php if (!empty($hasFailures)): ?>
         <div class="failures">
-            <h2>Ошибки шага</h2>
+            <h2>Step failures</h2>
             <ul>
                 <?php foreach ($failures ?? [] as $path => $error): ?>
                     <li>
@@ -47,6 +47,6 @@
         </div>
     <?php endif; ?>
 
-    <p><a href="/">На главную</a></p>
+    <p><a href="/">Back to home</a></p>
 </body>
 </html>
