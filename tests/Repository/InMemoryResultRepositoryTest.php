@@ -90,7 +90,6 @@ final class InMemoryResultRepositoryTest extends TestCase
 
         $all = $this->repository->all();
 
-        self::assertTrue(array_is_list($all));
         self::assertSame([$first, $second], $all);
     }
 

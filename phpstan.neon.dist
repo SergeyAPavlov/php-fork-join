@@ -1,0 +1,8 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - tests
+        - examples/src
+        - examples/tests
+    tmpDir: .phpstan.cache

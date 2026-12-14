@@ -12,7 +12,7 @@ final class AppTest extends TestCase
     public function testHomeRouteReturnsContent(): void
     {
         $app = new App();
-        $app->get('/', static fn (): string => 'hello');
+        $app->get('/', static fn(): string => 'hello');
 
         [$status, $body] = $app->handle('GET', '/');
 
@@ -33,7 +33,7 @@ final class AppTest extends TestCase
     public function testTrailingSlashIsNormalized(): void
     {
         $app = new App();
-        $app->get('/', static fn (): string => 'root');
+        $app->get('/', static fn(): string => 'root');
 
         [$status] = $app->handle('GET', '///');
 

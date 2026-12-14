@@ -20,7 +20,7 @@ final class TaskFailed extends RuntimeException implements ForkJoinException
         parent::__construct(
             sprintf('Fork "%s" failed: %s', $key->path(), $error->getMessage()),
             0,
-            $error
+            $error,
         );
 
         $this->key = $key;

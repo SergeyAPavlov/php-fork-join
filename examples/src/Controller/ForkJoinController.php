@@ -84,6 +84,9 @@ final class ForkJoinController
         return $rows;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function render(string $template, array $data = []): string
     {
         $file = __DIR__ . '/../../templates/' . $template . '.php';

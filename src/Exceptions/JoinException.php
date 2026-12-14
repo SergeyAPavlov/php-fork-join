@@ -46,7 +46,7 @@ final class JoinException extends RuntimeException implements ForkJoinException
         return sprintf(
             'Fork join failed for %d task(s): %s',
             count($failures),
-            implode('; ', $details)
+            implode('; ', $details),
         );
     }
 }

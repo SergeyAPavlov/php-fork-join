@@ -104,7 +104,7 @@ final class Result
     {
         return $this->error ?? throw new LogicException(sprintf(
             'Failed result for fork "%s" has no error.',
-            $this->key->path()
+            $this->key->path(),
         ));
     }
 }

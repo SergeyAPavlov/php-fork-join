@@ -22,9 +22,7 @@ final class ForkJoin
 {
     private int $sequence = 0;
 
-    public function __construct(private readonly ResultRepository $repository)
-    {
-    }
+    public function __construct(private readonly ResultRepository $repository) {}
 
     /**
      * Runs the work and returns a handle to its result.

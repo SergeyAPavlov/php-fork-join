@@ -30,7 +30,7 @@ final class JoinExceptionTest extends TestCase
         self::assertSame($first, $exception->getPrevious());
         self::assertSame(
             'Fork join failed for 2 task(s): "a" (boom); "b/c" (bang)',
-            $exception->getMessage()
+            $exception->getMessage(),
         );
     }
 }

@@ -43,7 +43,7 @@ final class Results implements Countable, IteratorAggregate
         $path = $this->pathOf($key);
 
         return $this->results[$path] ?? throw new OutOfBoundsException(
-            sprintf('No result for fork "%s".', $path)
+            sprintf('No result for fork "%s".', $path),
         );
     }
 

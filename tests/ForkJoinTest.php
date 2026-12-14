@@ -28,7 +28,7 @@ final class ForkJoinTest extends TestCase
 
     public function testForkExecutesWorkAndStoresSucceededResult(): void
     {
-        $fork = $this->forkJoin->fork(fn (): int => 20 + 22, 'sum');
+        $fork = $this->forkJoin->fork(fn(): int => 20 + 22, 'sum');
 
         $result = $fork->result();
 
@@ -42,7 +42,7 @@ final class ForkJoinTest extends TestCase
 
     public function testForkKeyAndResultAccessibleThroughFork(): void
     {
-        $fork = $this->forkJoin->fork(fn (): string => 'done', 'a');
+        $fork = $this->forkJoin->fork(fn(): string => 'done', 'a');
 
         self::assertSame('a', $fork->key()->path());
         self::assertSame('a', $fork->key()->id);
@@ -82,8 +82,8 @@ final class ForkJoinTest extends TestCase
     {
         $root = ForkKey::root();
 
-        $user = $this->forkJoin->fork(fn (): array => ['id' => 1], 'user', $root);
-        $avatar = $this->forkJoin->fork(fn (): string => 'avatar.png', 'avatar', $user->key());
+        $user = $this->forkJoin->fork(fn(): array => ['id' => 1], 'user', $root);
+        $avatar = $this->forkJoin->fork(fn(): string => 'avatar.png', 'avatar', $user->key());
 
         self::assertSame('root/user', $user->key()->path());
         self::assertSame('root/user/avatar', $avatar->key()->path());
@@ -95,8 +95,8 @@ final class ForkJoinTest extends TestCase
     {
         $root = ForkKey::root();
 
-        $user = $this->forkJoin->fork(fn (): array => ['id' => 1], 'user', $root);
-        $avatar = $this->forkJoin->fork(fn (): string => 'avatar.png', 'avatar', $user->key());
+        $user = $this->forkJoin->fork(fn(): array => ['id' => 1], 'user', $root);
+        $avatar = $this->forkJoin->fork(fn(): string => 'avatar.png', 'avatar', $user->key());
 
         self::assertSame([$user->result()], $this->repository->childrenOf($root));
         self::assertSame([$avatar->result()], $this->repository->childrenOf($user->key()));
@@ -104,8 +104,8 @@ final class ForkJoinTest extends TestCase
 
     public function testGeneratedKeysAreUnique(): void
     {
-        $first = $this->forkJoin->fork(fn (): int => 1);
-        $second = $this->forkJoin->fork(fn (): int => 2);
+        $first = $this->forkJoin->fork(fn(): int => 1);
+        $second = $this->forkJoin->fork(fn(): int => 2);
 
         self::assertSame('fork-1', $first->key()->path());
         self::assertSame('fork-2', $second->key()->path());
@@ -113,9 +113,9 @@ final class ForkJoinTest extends TestCase
 
     public function testGeneratedKeysAvoidExistingOnes(): void
     {
-        $this->forkJoin->fork(fn (): int => 0, 'fork-1');
+        $this->forkJoin->fork(fn(): int => 0, 'fork-1');
 
-        $generated = $this->forkJoin->fork(fn (): int => 1);
+        $generated = $this->forkJoin->fork(fn(): int => 1);
 
         self::assertSame('fork-2', $generated->key()->path());
     }
@@ -124,21 +124,21 @@ final class ForkJoinTest extends TestCase
     {
         $parent = ForkKey::root('app');
 
-        $fork = $this->forkJoin->fork(fn (): string => 'x', null, $parent);
+        $fork = $this->forkJoin->fork(fn(): string => 'x', null, $parent);
 
         self::assertSame('app/fork-1', $fork->key()->path());
     }
 
     public function testInvokeReturnsValue(): void
     {
-        self::assertSame(42, $this->forkJoin->invoke(fn (): int => 42, 'answer'));
+        self::assertSame(42, $this->forkJoin->invoke(fn(): int => 42, 'answer'));
         self::assertSame(State::Succeeded, $this->repository->find(ForkKey::of('answer'))?->state);
     }
 
     public function testInvokeRethrowsTaskFailed(): void
     {
         try {
-            $this->forkJoin->invoke(fn () => throw new RuntimeException('nope'), 'invoke-bad');
+            $this->forkJoin->invoke(fn() => throw new RuntimeException('nope'), 'invoke-bad');
             self::fail('Expected TaskFailed.');
         } catch (\SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed $error) {
             self::assertSame('invoke-bad', $error->key->path());
@@ -163,8 +163,8 @@ final class ForkJoinTest extends TestCase
     public function testAllRunsTasksInOrderAndCollectsValues(): void
     {
         $results = $this->forkJoin->all([
-            'a' => fn (): int => 20,
-            'b' => fn (): int => 22,
+            'a' => fn(): int => 20,
+            'b' => fn(): int => 22,
         ]);
 
         self::assertInstanceOf(Results::class, $results);
@@ -180,9 +180,9 @@ final class ForkJoinTest extends TestCase
     public function testAllContinuesAfterFailure(): void
     {
         $results = $this->forkJoin->all([
-            'ok-1' => fn (): string => 'one',
-            'bad' => fn () => throw new RuntimeException('segment failed'),
-            'ok-2' => fn (): string => 'two',
+            'ok-1' => fn(): string => 'one',
+            'bad' => fn() => throw new RuntimeException('segment failed'),
+            'ok-2' => fn(): string => 'two',
         ]);
 
         self::assertCount(3, $results);
@@ -196,9 +196,9 @@ final class ForkJoinTest extends TestCase
     public function testAllUnwrapAggregatesFailures(): void
     {
         $results = $this->forkJoin->all([
-            'bad-1' => fn () => throw new RuntimeException('boom'),
-            'ok' => fn (): string => 'fine',
-            'bad-2' => fn () => throw new RuntimeException('bang'),
+            'bad-1' => fn() => throw new RuntimeException('boom'),
+            'ok' => fn(): string => 'fine',
+            'bad-2' => fn() => throw new RuntimeException('bang'),
         ]);
 
         try {

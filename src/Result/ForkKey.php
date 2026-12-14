@@ -32,7 +32,7 @@ final class ForkKey
         if (preg_match('#[/\s]#', $id) === 1) {
             throw new InvalidArgumentException(sprintf(
                 'Fork key id "%s" must not contain "/" or whitespace.',
-                $id
+                $id,
             ));
         }
 

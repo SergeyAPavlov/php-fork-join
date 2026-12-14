@@ -28,7 +28,7 @@ final class ForkTest extends TestCase
 
     public function testKeyReturnsForkKey(): void
     {
-        $fork = $this->forkJoin->fork(fn (): int => 1, 'a');
+        $fork = $this->forkJoin->fork(fn(): int => 1, 'a');
 
         self::assertInstanceOf(Fork::class, $fork);
         self::assertSame('a', $fork->key()->path());
@@ -37,7 +37,7 @@ final class ForkTest extends TestCase
 
     public function testResultReturnsStoredResult(): void
     {
-        $fork = $this->forkJoin->fork(fn (): array => ['ok' => true], 'a');
+        $fork = $this->forkJoin->fork(fn(): array => ['ok' => true], 'a');
 
         $result = $fork->result();
 
@@ -47,7 +47,7 @@ final class ForkTest extends TestCase
 
     public function testResultThrowsWhenKeyMissing(): void
     {
-        $fork = $this->forkJoin->fork(fn (): string => 'x', 'a');
+        $fork = $this->forkJoin->fork(fn(): string => 'x', 'a');
         $this->repository->clear();
 
         $this->expectException(ResultNotReady::class);
@@ -56,7 +56,7 @@ final class ForkTest extends TestCase
 
     public function testJoinThrowsTaskFailedForFailedFork(): void
     {
-        $fork = $this->forkJoin->fork(fn () => throw new RuntimeException('boom'), 'bad');
+        $fork = $this->forkJoin->fork(fn() => throw new RuntimeException('boom'), 'bad');
 
         $this->expectException(TaskFailed::class);
         $fork->join();
@@ -64,7 +64,7 @@ final class ForkTest extends TestCase
 
     public function testJoinReturnsResultValue(): void
     {
-        $fork = $this->forkJoin->fork(fn (): ?string => null, 'null-value');
+        $fork = $this->forkJoin->fork(fn(): ?string => null, 'null-value');
 
         self::assertNull($fork->join());
         self::assertInstanceOf(Result::class, $fork->result());

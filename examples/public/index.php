@@ -19,7 +19,7 @@ $app->get('/fork-join', [$forkJoin, 'index']);
 [$status, $body] = $app->handle(
     $_SERVER['REQUEST_METHOD'] ?? 'GET',
     parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/',
-    $_GET
+    $_GET,
 );
 
 http_response_code($status);

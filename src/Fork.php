@@ -21,8 +21,7 @@ final class Fork
     public function __construct(
         private readonly ForkKey $key,
         private readonly ResultRepository $repository,
-    ) {
-    }
+    ) {}
 
     public function key(): ForkKey
     {

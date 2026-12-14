@@ -9,6 +9,4 @@ use Throwable;
 /**
  * Marker interface for all library exceptions.
  */
-interface ForkJoinException extends Throwable
-{
-}
+interface ForkJoinException extends Throwable {}

@@ -23,6 +23,7 @@ final class App
     }
 
     /**
+     * @param array<string, mixed> $query
      * @return array{0: int, 1: string} HTTP status and response body
      */
     public function handle(string $method, string $path, array $query = []): array
