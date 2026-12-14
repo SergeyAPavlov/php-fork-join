@@ -1,8 +1,13 @@
 /vendor/
 /.phpunit.cache/
 /.phpunit.result.cache
+/.phpstan.cache/
+/.php-cs-fixer.cache
 /composer.lock
 /phpunit.xml
+/phpstan.neon
 /config.local.php
 *.log
+/NOTES.md
 .idea/
+.vscode/
