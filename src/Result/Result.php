@@ -13,7 +13,7 @@ use Throwable;
 /**
  * Immutable snapshot of a fork result.
  *
- * Created only by factories: pending() — the fork has not run yet,
+ * Created only by factories: pending() — placeholder while the work runs,
  * succeeded() / failed() — final states with the settlement time.
  */
 final class Result
