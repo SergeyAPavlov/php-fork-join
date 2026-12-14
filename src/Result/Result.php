@@ -47,7 +47,8 @@ final class Result
     }
 
     /**
-     * The fork was created, but the work has not run yet.
+     * Placeholder while the work is running: ForkJoin::fork() stores it
+     * right before executing the work.
      */
     public static function pending(ForkKey $key): self
     {

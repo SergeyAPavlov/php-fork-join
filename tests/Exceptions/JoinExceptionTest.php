@@ -27,7 +27,6 @@ final class JoinExceptionTest extends TestCase
 
         self::assertInstanceOf(ForkJoinException::class, $exception);
         self::assertSame(['a' => $first, 'b/c' => $second], $exception->failures);
-        self::assertTrue($exception->hasFailures());
         self::assertSame($first, $exception->getPrevious());
         self::assertSame(
             'Fork join failed for 2 task(s): "a" (boom); "b/c" (bang)',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SergeyAPavlov\PhpForkJoin;
 
 use SergeyAPavlov\PhpForkJoin\Exceptions\ResultNotReady;
+use SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed;
 use SergeyAPavlov\PhpForkJoin\Repository\ResultRepository;
 use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
 use SergeyAPavlov\PhpForkJoin\Result\Result;
@@ -40,7 +41,7 @@ final class Fork
      * Value of a successful fork.
      *
      * @throws ResultNotReady when the result does not exist yet
-     * @throws \SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed when the work failed
+     * @throws TaskFailed when the work failed
      */
     public function join(): mixed
     {

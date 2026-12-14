@@ -32,11 +32,6 @@ final class JoinException extends RuntimeException implements ForkJoinException
         parent::__construct($this->buildMessage($failures), 0, reset($failures));
     }
 
-    public function hasFailures(): bool
-    {
-        return $this->failures !== [];
-    }
-
     /**
      * @param array<string, Throwable> $failures
      */

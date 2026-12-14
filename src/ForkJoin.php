@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SergeyAPavlov\PhpForkJoin;
 
+use SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed;
 use SergeyAPavlov\PhpForkJoin\Repository\ResultRepository;
 use SergeyAPavlov\PhpForkJoin\Result\ForkKey;
 use SergeyAPavlov\PhpForkJoin\Result\Result;
@@ -53,7 +54,7 @@ final class ForkJoin
     /**
      * fork + join: returns the work result or throws TaskFailed.
      *
-     * @throws \SergeyAPavlov\PhpForkJoin\Exceptions\TaskFailed
+     * @throws TaskFailed
      */
     public function invoke(callable $work, ?string $key = null): mixed
     {
