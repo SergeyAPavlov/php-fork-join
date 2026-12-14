@@ -142,6 +142,15 @@ $fj = new ForkJoin(new ArrayLogRepository());
 идут через репозиторий, поэтому своя реализация видит весь жизненный цикл (`pending` →
 `succeeded` / `failed`) и годится для журналирования или персистентности.
 
+## Примеры
+
+- [docgen](https://github.com/SergeyAPavlov/docgen) — пример реализации шаблона и
+  минимальный демо-генератор сайта документации на этой библиотеке:
+  [код](https://github.com/SergeyAPavlov/docgen),
+  [живое демо](https://sergeyapavlov.github.io/docgen/).
+- [forkgen](https://github.com/SergeyAPavlov/forkgen-ssg) — пример использования
+  библиотеки в генераторе статических сайтов.
+
 ## Версионирование
 
 Пакет следует [Semantic Versioning](https://semver.org/spec/v2.0.0.html), изменения

@@ -142,6 +142,15 @@ $fj = new ForkJoin(new ArrayLogRepository());
 repository, so a custom implementation sees the whole lifecycle (`pending` →
 `succeeded` / `failed`) and can be used for logging or persistence.
 
+## Examples
+
+- [docgen](https://github.com/SergeyAPavlov/docgen) — an example template implementation and
+  a minimal documentation site generator built on this library:
+  [code](https://github.com/SergeyAPavlov/docgen),
+  [live demo](https://sergeyapavlov.github.io/docgen/).
+- [forkgen](https://github.com/SergeyAPavlov/forkgen-ssg) — an example of using the library
+  in a static site generator.
+
 ## Versioning
 
 The package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html); changes
